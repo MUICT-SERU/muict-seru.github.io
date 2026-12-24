@@ -370,7 +370,7 @@
     <div class="wrap">
       <div class="sec-head"><span class="orn"></span><h2>Projects</h2><p>Funded projects since 2019, and the theses our students are writing now.</p></div>
       <figure class="viz" id="gantt-card">
-        <div class="viz-top"><div><h3>Funded projects, 2019 to 2028</h3><p>Each bar runs from the first to the last year of funding, colored by theme. The line marks October 2026.</p></div><button class="toggle" type="button" aria-controls="gantt-table" aria-expanded="false">Show table</button></div>
+        <div class="viz-top"><div><h3>Funded projects, 2019 to 2028</h3><p>Each bar runs from the first to the last year of funding, colored by theme. The line marks the current month.</p></div><button class="toggle" type="button" aria-controls="gantt-table" aria-expanded="false">Show table</button></div>
         <div class="legend" id="glegend" aria-label="Themes"></div>
         <div class="gantt" id="gantt"></div>
         <div class="tview" id="gantt-table" hidden></div>
@@ -631,6 +631,8 @@
   // project timeline
   var gantt = document.getElementById('gantt'), gcard = document.getElementById('gantt-card'), gtip = tooltip(gcard);
   var Y0 = 2019, Y1 = 2029, span = Y1 - Y0;
+  // the Now line follows the visitor's date, so nobody has to move it by hand
+  var today = new Date(), now = Math.min(today.getFullYear() + today.getMonth() / 12, Y1);
   function pct(y) { return ((y - Y0) / span * 100) + '%'; }
   var used = [];
   D.projects.slice().sort(function (a, b) { return a.start - b.start || a.end - b.end; }).forEach(function (p) {
@@ -649,8 +651,8 @@
     }
     bar.addEventListener('pointerenter', show); bar.addEventListener('focus', show);
     bar.addEventListener('pointerleave', gtip.hide); bar.addEventListener('blur', gtip.hide);
-    var tick = el('div', 'g-tick'); tick.style.left = pct(D.now); tr.appendChild(tick);
-    if (!gantt.querySelector('.g-nowlab')) { var nl = el('span', 'g-nowlab', 'Now'); nl.style.left = pct(D.now); tr.appendChild(nl); }
+    var tick = el('div', 'g-tick'); tick.style.left = pct(now); tr.appendChild(tick);
+    if (!gantt.querySelector('.g-nowlab')) { var nl = el('span', 'g-nowlab', 'Now'); nl.style.left = pct(now); tr.appendChild(nl); }
     tr.appendChild(bar); row.appendChild(tr); gantt.appendChild(row);
   });
   var axis = el('div', 'g-axis'), ys = el('div', 'g-years'); axis.appendChild(el('div'));
