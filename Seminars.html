@@ -134,6 +134,19 @@
   .more-links a{text-decoration:none;font-weight:700;font-size:14px;border:2px solid var(--teal);border-radius:999px;padding:5px 14px;}
   .more-links a:hover{background:var(--teal);color:#fff;}
 
+  /* reading group */
+  section.reading{background:#fff;padding:64px 0 76px;scroll-margin-top:60px;}
+  .book{display:grid;grid-template-columns:170px 1fr;gap:34px;max-width:960px;margin:0 auto;background:var(--bg);border-radius:24px;padding:30px 34px;align-items:start;}
+  .book img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 8px 22px rgba(27,49,93,.18);}
+  .book h3{font-weight:600;font-size:20px;line-height:1.3;margin:0 0 4px;}
+  .book h3 a:hover{color:var(--teal-ink);}
+  .book .by{color:var(--muted);font-size:15px;line-height:1.5;margin:0 0 16px;}
+  .sessions{list-style:none;counter-reset:session;margin:0;padding:0;}
+  .sessions li{counter-increment:session;display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45;}
+  .sessions li::before{content:counter(session);font-family:var(--head);font-weight:600;color:var(--teal-ink);}
+  .sessions a{font-weight:700;font-size:14.5px;color:var(--teal-ink);white-space:nowrap;}
+  .sessions a:hover{color:var(--navy);}
+
   /* filters */
   section.list{background:#fff;padding:56px 0 80px;}
   .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 14px;}
@@ -202,6 +215,9 @@
     .pub-tag{justify-self:start;padding:5px 14px;}
     .comeback{grid-template-columns:1fr;padding:24px 22px;gap:18px;}
     .talk{grid-template-columns:1fr;gap:14px;padding:22px 20px;}
+    section.reading{padding:48px 0 56px;}
+    .book{grid-template-columns:1fr;gap:20px;padding:24px 20px;}
+    .book img{max-width:130px;}
     .faces img{width:64px;height:64px;border-width:4px;}
     .talk{position:relative;}
     .anchor{position:absolute;top:20px;right:18px;margin:0;}
@@ -369,6 +385,28 @@
           </div>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="reading" id="reading-group">
+    <div class="wrap">
+      <div class="sec-head"><h2>Reading group</h2><p>Our first reading group ran from September to November 2023. It covered the first ten chapters of a book on experiments in software engineering. A different person led each of the seven sessions.</p></div>
+      <div class="book">
+        <img src="images/seminars/reading-group-2023.jpg" alt="Cover of the book Experimentation in Software Engineering" width="340" height="516" loading="lazy">
+        <div>
+          <h3><a href="https://link.springer.com/book/10.1007/978-3-642-29044-2">Experimentation in Software Engineering</a></h3>
+          <p class="by">Claes Wohlin, Per Runeson, Martin Höst, Magnus C. Ohlsson, Björn Regnell, and Anders Wesslén. Springer, 2012.</p>
+          <ol class="sessions">
+            <li><span>Introduction and empirical strategies</span><a href="https://drive.google.com/file/d/1i9vOEd6TcTK1fnXCF7PrJTkFwQczTWpT/view?usp=sharing" aria-label="Slides, introduction and empirical strategies">Slides</a></li>
+            <li><span>Empirical strategies and measurement</span><a href="https://drive.google.com/file/d/1J5hGurhaH7katHigqmzSqxxQRB-kspDk/view?usp=sharing" aria-label="Slides, empirical strategies and measurement">Slides</a></li>
+            <li><span>Systematic literature reviews and case studies</span><a href="https://drive.google.com/file/d/1Un34LOXGi-4jjKFddhoPyfQ3qJdCmkdL/view?usp=sharing" aria-label="Slides, systematic literature reviews and case studies">Slides</a></li>
+            <li><span>Experiment process and scoping</span><a href="https://drive.google.com/file/d/13RD_fjjZtrGQTNWxfZeiMIROe3OC2fBT/view?usp=sharing" aria-label="Slides, experiment process and scoping">Slides</a></li>
+            <li><span>Planning</span><a href="https://drive.google.com/file/d/1viECpEQhxq4eyoaZrClSszVwKV71vUva/view?usp=sharing" aria-label="Slides, planning">Slides</a></li>
+            <li><span>Operation, analysis, and interpretation</span><a href="https://drive.google.com/file/d/1AGjKiklhD0wiy488U_RdCw8tKY7mTiEA/view?usp=sharing" aria-label="Slides, operation, analysis, and interpretation">Slides</a></li>
+            <li><span>Hypothesis testing</span><a href="https://drive.google.com/file/d/1IhDrEwIVJafr_IZCz6R3wBYys-6d7SiW/view?usp=sharing" aria-label="Slides, hypothesis testing">Slides</a></li>
+          </ol>
+        </div>
+      </div>
     </div>
   </section>
 
