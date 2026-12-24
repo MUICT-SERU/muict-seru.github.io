@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Students and alumni · SERU, Mahidol University</title>
+<meta name="description" content="Senior projects, research internships, and graduates of SERU, the Software Engineering Research Unit at the Faculty of ICT, Mahidol University.">
+<meta name="theme-color" content="#1B315D">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F9F9;
+    --navy:#1B315D;      /* SERU navy, from the logo */
+    --teal:#15ADA5;      /* SERU teal, from the logo */
+    --teal-ink:#0B7F79;
+    --teal-soft:#E1F4F3;
+    --navy-soft:#E7ECF4;
+    --yellow:#FEE000;    /* SERU yellow, from the logo */
+    --grey:#D6D6D6;      /* SERU grey, from the logo */
+    --text:#2B3850;
+    --muted:#5A687D;
+    --line:#DDEAEA;
+    --maxw:1120px;
+    --head:'Poppins',system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+    --body:'Nunito Sans',system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+    --shadow:0 10px 30px rgba(27,49,93,.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;}
+  h1,h2,h3{font-family:var(--head);color:var(--navy);}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  /* floating pill nav */
+  header.nav{position:sticky;top:14px;z-index:50;padding:0 20px;}
+  .nav-inner{position:relative;max-width:var(--maxw);margin:0 auto;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 8px 30px rgba(27,49,93,.12);padding:0 10px 0 20px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{width:32px;height:auto;display:block;}
+  .brand .name{font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:3px;color:var(--navy);}
+  nav.links{display:flex;align-items:center;gap:4px;}
+  nav.links a{font-weight:700;font-size:15px;color:var(--navy);padding:9px 14px;border-radius:999px;transition:background .15s,color .15s;}
+  nav.links a:hover,nav.links a.active{background:var(--teal-soft);color:var(--teal-ink);}
+  nav.links a.pill{background:var(--teal);color:#fff;padding:10px 20px;margin-left:6px;}
+  nav.links a.pill:hover{background:var(--teal-ink);color:#fff;}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:10px 12px;}
+  .menu-btn span{display:block;width:22px;height:2px;background:var(--navy);margin:4px 0;border-radius:2px;}
+
+  /* page head */
+  .page-head{padding:64px 0 60px;}
+  .head{text-align:center;margin:0 auto 40px;max-width:64ch;}
+  .orn{display:inline-flex;align-items:center;margin-bottom:14px;}
+  .orn::before{content:"";width:56px;height:8px;border-radius:8px;background:var(--teal);}
+  .orn::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--yellow);margin-left:-4px;box-shadow:0 0 0 4px var(--bg);}
+  .head h1{font-weight:700;font-size:clamp(32px,4.4vw,46px);letter-spacing:-.015em;line-height:1.12;margin:0;}
+  .head p{color:var(--muted);margin:14px 0 0;}
+
+  /* summary counts */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;margin:0;padding:0;}
+  .stat{background:#fff;border-radius:22px;padding:22px 24px 24px;box-shadow:0 4px 16px rgba(27,49,93,.06);}
+  .stat::before{content:"";display:block;width:30px;height:6px;border-radius:6px;background:var(--teal);margin-bottom:16px;}
+  .stat b{display:block;font-family:var(--head);font-weight:600;font-size:40px;line-height:1.05;color:var(--navy);font-variant-numeric:proportional-nums;}
+  .stat .l{display:block;font-weight:700;color:var(--text);font-size:15.5px;line-height:1.35;margin-top:8px;}
+  .stat .s{display:block;color:var(--muted);font-size:14px;margin-top:2px;}
+  .stat-note{max-width:80ch;margin:18px auto 0;text-align:center;color:var(--muted);font-size:14px;line-height:1.55;}
+
+  /* filters */
+  section.list{background:#fff;padding:56px 0 80px;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 14px;}
+  .chip{font-family:var(--body);font-weight:700;font-size:14.5px;line-height:1.3;color:var(--navy);background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+  .chip:hover{border-color:var(--teal);}
+  .chip span{color:var(--muted);margin-left:4px;}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .chip[aria-pressed="true"] span{color:#CFDAE8;}
+  .count{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 34px;}
+
+  /* list by year */
+  .year + .year{margin-top:44px;}
+  .year h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 0 14px;display:flex;align-items:center;gap:12px;}
+  .year h2 span{font-family:var(--body);font-size:13.5px;font-weight:700;color:var(--navy);background:var(--navy-soft);padding:3px 12px;border-radius:999px;}
+  .pubs{list-style:none;margin:0;padding:8px 30px;background:#fff;border-radius:26px;box-shadow:var(--shadow);}
+  .pubs li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:start;}
+  .pubs li:first-child{border-top:0;}
+  .pub-tag{background:var(--navy);color:#fff;font-family:var(--head);font-weight:600;font-size:12.5px;text-align:center;padding:5px 4px;border-radius:999px;margin-top:2px;}
+  .pubs li:nth-child(even) .pub-tag{background:var(--teal-ink);}
+  .pub-body .t{font-family:var(--head);font-weight:600;color:var(--navy);font-size:16.5px;line-height:1.4;}
+  .pub-body .t a:hover{color:var(--teal-ink);}
+  .pub-body .au{font-size:15px;line-height:1.5;margin-top:5px;}
+  .pub-body .au strong{color:var(--navy);font-weight:700;}
+  .pub-body .a{color:var(--muted);font-size:15px;margin-top:2px;}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .badge{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--navy);padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);}
+  .badge.sjr{background:var(--navy-soft);border-color:var(--navy-soft);}
+  .badge.core{background:var(--teal-soft);border-color:var(--teal-soft);}
+  .empty{text-align:center;color:var(--muted);margin:20px 0;}
+  .back{text-align:center;margin-top:44px;}
+  .link{display:inline-block;font-weight:700;color:var(--teal-ink);background:#fff;border:2px solid var(--teal);padding:10px 22px;border-radius:999px;transition:background .15s,color .15s;}
+  .link:hover{background:var(--teal);color:#fff;}
+  .jump{text-align:center;margin:24px 0 0;}
+
+  /* awards */
+  section.awards{padding:64px 0 80px;}
+  .head h2{font-weight:700;font-size:clamp(28px,3.6vw,38px);letter-spacing:-.01em;line-height:1.15;margin:0;}
+  .awards h3{font-weight:600;font-size:21px;line-height:1.3;margin:0 0 14px;}
+  .awards .pubs + h3{margin-top:44px;}
+  .award-link{display:inline-block;margin-top:6px;font-weight:700;font-size:14.5px;color:var(--teal-ink);}
+  .award-link:hover{color:var(--navy);}
+  .awards .pubs li.pic{grid-template-columns:96px 1fr 176px;}
+  .award-img{display:block;width:176px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--teal-soft);}
+
+  /* footer */
+  footer{padding:54px 0 60px;text-align:center;color:var(--muted);font-size:15px;}
+  footer .brand{justify-content:center;margin-bottom:12px;}
+  footer a{color:var(--navy);font-weight:700;}
+  footer a:hover{color:var(--teal-ink);}
+  footer p{margin:4px 0;}
+
+  @media (max-width:960px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    nav.links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(27,49,93,.15);padding:12px;}
+    nav.links.open a{padding:12px 16px;}
+    nav.links.open a.pill{text-align:center;margin:6px 0 0;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px;}
+    header.nav{padding:0 10px;}
+    .page-head{padding:44px 0 44px;}
+    .stats{gap:12px;}
+    .stat{padding:18px 16px 20px;border-radius:18px;}
+    .stat::before{margin-bottom:12px;}
+    .stat b{font-size:34px;}
+    .stat .l{font-size:14.5px;}
+    .filters{justify-content:flex-start;}
+    .count{text-align:left;}
+    .pubs{padding:4px 18px;}
+    .pubs li{grid-template-columns:1fr;gap:8px;}
+    .pub-tag{justify-self:start;padding:5px 14px;}
+    .awards .pubs li.pic{grid-template-columns:1fr;}
+    .award-img{order:-1;width:100%;max-width:340px;}
+  }
+
+  /* students page */
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px;}
+  .jump a{font-weight:700;font-size:14.5px;color:var(--navy);background:#fff;border:1px solid var(--line);padding:7px 16px;border-radius:999px;transition:border-color .15s,color .15s;}
+  .jump a:hover{border-color:var(--teal);color:var(--teal-ink);}
+  section.band{padding:64px 0 72px;}
+  section.band.white{background:#fff;}
+  section[id]{scroll-margin-top:70px;}
+  .sec-head{max-width:70ch;margin:0 auto 34px;text-align:center;}
+  .sec-head h2{font-weight:700;font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0;}
+  .sec-head p{color:var(--muted);margin:12px 0 0;}
+  .more-link{font-weight:700;font-size:14.5px;color:var(--teal-ink);}
+  .more-link:hover{color:var(--navy);}
+
+  .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;list-style:none;margin:0;padding:0;}
+  .next li{background:var(--bg);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;}
+  .next h3{font-weight:600;font-size:17.5px;line-height:1.35;margin:0;}
+  .next .was{color:var(--muted);font-size:14.5px;margin:2px 0 10px;}
+  .next .now{margin:0 0 12px;font-size:16px;line-height:1.5;}
+  .next .more-link{margin-top:auto;}
+
+  .intern{display:grid;grid-template-columns:300px 1fr;gap:30px;background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:26px 30px;align-items:start;}
+  .intern + .intern{margin-top:20px;}
+  .intern img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:16px;background:var(--teal-soft);}
+  .intern h3{font-weight:600;font-size:22px;line-height:1.25;margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;}
+  .count-tag{font-family:var(--body);font-size:13.5px;font-weight:700;color:var(--navy);background:var(--navy-soft);padding:3px 12px;border-radius:999px;}
+  .labs{margin:0 0 12px;}
+  .labs dt{font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.4;}
+  .labs dt span{color:var(--muted);font-weight:600;}
+  .labs dd{margin:0 0 10px;font-size:15.5px;line-height:1.5;}
+
+  .projects .year h3{font-family:var(--head);font-weight:600;font-size:24px;line-height:1.2;margin:0 0 14px;}
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;list-style:none;margin:0;padding:0;}
+  .cards li{background:var(--bg);border-radius:20px;padding:20px 22px;display:flex;flex-direction:column;}
+  .cards h4{font-family:var(--head);font-weight:600;color:var(--navy);font-size:16px;line-height:1.4;margin:0;}
+  .cards .team{font-size:15px;line-height:1.5;margin:6px 0 0;}
+  .cards .with{color:var(--muted);font-size:14.5px;margin:4px 0 0;}
+  .cards .foot{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:auto;padding-top:14px;}
+  .tag{font-size:13px;font-weight:700;line-height:1.2;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--navy);}
+  a.tag:hover{border-color:var(--teal);color:var(--teal-ink);}
+  .tag.prize{background:var(--teal-soft);border-color:var(--teal-soft);}
+  .band:not(.white) .cards li{background:#fff;box-shadow:0 4px 16px rgba(27,49,93,.06);}
+  .band:not(.white) .cards.three .tag{background:var(--bg);}
+  .cards.three{grid-template-columns:repeat(3,1fr);}
+  .foot-note{text-align:center;color:var(--muted);font-size:15px;margin:28px 0 0;}
+
+  @media (max-width:860px){
+    .intern{grid-template-columns:1fr;gap:18px;}
+    .intern img{max-width:460px;}
+    .cards,.cards.three{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    section.band{padding:48px 0 54px;}
+    .intern{padding:20px 18px;border-radius:20px;}
+    .next{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="./" aria-label="SERU home">
+      <img src="images/seru-mark.png" alt="" width="32" height="31">
+      <span class="name">SERU</span>
+    </a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="menu">
+      <a href="News.html">News</a>
+      <a href="Research.html">Research</a>
+      <a class="active" href="./#people">People</a>
+      <a href="Publications.html">Publications</a>
+      <a href="Seminars.html">Seminars</a>
+      <a href="./#partners">Partners</a>
+      <a class="pill" href="./#join">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="head">
+        <span class="orn"></span>
+        <h1>Students and alumni</h1>
+        <p>Undergraduates join SERU through senior projects and research internships at our partner labs. This page lists their work since 2018 and where some of them went next.</p>
+      </div>
+      <ul class="stats">
+        <li class="stat"><b>29</b><span class="l">Senior projects since 2018</span><span class="s">by 86 students</span></li>
+        <li class="stat"><b>22</b><span class="l">Projects with a paper</span><span class="s">published or accepted</span></li>
+        <li class="stat"><b>52</b><span class="l">Research internships since 2019</span><span class="s">by 49 students</span></li>
+        <li class="stat"><b>8</b><span class="l">Host universities</span><span class="s">in 3 countries</span></li>
+      </ul>
+      <p class="jump"><a href="#alumni">After graduation</a><a href="#internships">Research internships</a><a href="#projects">Senior projects</a><a href="#masters">Master's graduates</a></p>
+    </div>
+  </section>
+
+  <section class="band white" id="alumni">
+    <div class="wrap">
+      <div class="sec-head"><h2>After graduation</h2><p>Several of our students continued to graduate study in Japan, Australia, and Thailand.</p></div>
+      <ul class="next">
+        <li><h3>Sushawapak Kancharoendee</h3><p class="was">Senior project 2024, NAIST intern 2023 and 2024</p><p class="now">Selected by NAIST in 2026 as a candidate for the MEXT Scholarship, for a master&#x27;s degree from October 2027.</p><a class="more-link" href="News.html#2026-12-mext-scholarship">Read the news →</a></li>
+        <li><h3>Peerachai Banyongrakkul</h3><p class="was">Senior project 2019, which grew into Sprint2Vec</p><p class="now">Received the Melbourne Research Scholarship in 2024 for a PhD at the University of Melbourne, Australia.</p><a class="more-link" href="News.html#2024-04-jay-melbourne">Read the news →</a></li>
+        <li><h3>Tasha Settewong</h3><p class="was">Senior project 2022, NAIST intern 2021</p><p class="now">Received the MEXT Scholarship of the Japanese Government in 2024.</p><a class="more-link" href="News.html#2026-12-mext-scholarship">Read the news →</a></li>
+        <li><h3>Dan M. Kazimoto</h3><p class="was">Master&#x27;s student, defended in 2024</p><p class="now">Continued to a PhD with SERU on AI agents and software releases.</p><a class="more-link" href="News.html#2026-07-dan-proposal">Read the news →</a></li>
+        <li><h3>Noppadol Assavakamhaenghan</h3><p class="was">NAIST intern 2019</p><p class="now">Received the MEXT Scholarship of the Japanese Government in 2020.</p><a class="more-link" href="News.html#2026-12-mext-scholarship">Read the news →</a></li>
+        <li><h3>Tattiya Sakulniwat</h3><p class="was">Senior project 2019, NAIST intern 2019</p><p class="now">Received the MEXT Scholarship of the Japanese Government in 2020.</p><a class="more-link" href="News.html#2026-12-mext-scholarship">Read the news →</a></li>
+        <li><h3>Supatsara Wattanakriengkrai</h3><p class="was">Senior project 2018</p><p class="now">Received the MEXT Scholarship of the Japanese Government in 2019.</p><a class="more-link" href="News.html#2026-12-mext-scholarship">Read the news →</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="internships">
+    <div class="wrap">
+      <div class="sec-head"><h2>Research internships</h2><p>Each student joins a partner lab for a research project with the lab's own team.</p></div>
+      <article class="intern">
+        <img src="images/news/2026-08-internships.jpg" alt="Two SERU interns with their host team at The University of Osaka" width="640" height="400" loading="lazy">
+        <div>
+          <h3>Summer 2026 <span class="count-tag">8 students</span></h3>
+          <dl class="labs">
+            <dt>NAIST, Software Design and Analysis Laboratory <span>· Japan</span></dt><dd>Krittanon Chongklahan, Pundharee Puckdinukul</dd>
+            <dt>Kyushu University, POSL <span>· Japan</span></dt><dd>Mana Sudthamma, Napasorn Lapprakobkit</dd>
+            <dt>The University of Osaka, Software Engineering Laboratory <span>· Japan</span></dt><dd>Thanadon Yindeesuk, Kuntapat Asawaworarit</dd>
+            <dt>Tokyo City University <span>· Japan</span></dt><dd>Yu-Han Huang, Natkrittar Maswongwiwat</dd>
+          </dl>
+          <a class="more-link" href="News.html#2026-08-internships">Read the news →</a>
+        </div>
+      </article>
+      <article class="intern">
+        <img src="images/news/2025-04-internships-2025.jpg" alt="The three SERU interns at The University of Osaka in 2025" width="640" height="400" loading="lazy">
+        <div>
+          <h3>Summer 2025 <span class="count-tag">13 students</span></h3>
+          <dl class="labs">
+            <dt>The University of Osaka, Software Engineering Laboratory <span>· Japan</span></dt><dd>Nanthit Temkulkiat, Praewa Chan-On, Nimmida Maneewan</dd>
+            <dt>NAIST, Software Engineering Laboratory <span>· Japan</span></dt><dd>Sahatsawat Nitjaphant, Chayanid Termphaiboon</dd>
+            <dt>Kyushu University, POSL <span>· Japan</span></dt><dd>Panya Trakoolgerntong, Napasorn Lapprakobkit</dd>
+            <dt>Tohoku University, ReaLearn Lab <span>· Japan</span></dt><dd>Phoonawit Lertchanaruangrit, Phanphum Prathumsuwan, Nonraphan Tatipanithep, Pavit Lertpiromlak</dd>
+            <dt>Macquarie University <span>· Australia</span></dt><dd>Aleenta Tangcharoensukwong, Thitiwan Keattitat</dd>
+          </dl>
+          <a class="more-link" href="News.html#2025-04-internships-2025">Read the news →</a>
+        </div>
+      </article>
+      <article class="intern">
+        <img src="images/news/2024-03-internships-2024.jpg" alt="SERU interns placed at JAIST in 2024" width="640" height="400" loading="lazy">
+        <div>
+          <h3>Summer 2024 <span class="count-tag">11 students</span></h3>
+          <dl class="labs">
+            <dt>NAIST, Software Engineering Laboratory <span>· Japan</span></dt><dd>Sushawapak Kancharoendee, Thanat Phichitphanphong, Prachnachai Meakpaiboonwattana</dd>
+            <dt>Osaka University, Software Engineering Laboratory <span>· Japan</span></dt><dd>Ramita Deeprom, Chutweeraya Sriwilailak</dd>
+            <dt>JAIST, ReaLearn, Ishii, and Aoki Labs <span>· Japan</span></dt><dd>Pachanitha Saeheng, Chommakorn Sontesadisai, Phanphum Prathumsuwan, Pawat Sukkasem, Supithcha Jongphoemwatthanaphon, Burit Sihabut</dd>
+          </dl>
+          <a class="more-link" href="News.html#2024-03-internships-2024">Read the news →</a>
+        </div>
+      </article>
+      <article class="intern">
+        <img src="images/news/2023-08-jaist-internship.jpg" alt="SERU interns at the JAIST entrance sign in 2023" width="640" height="400" loading="lazy">
+        <div>
+          <h3>2023 <span class="count-tag">14 students</span></h3>
+          <dl class="labs">
+            <dt>NAIST, Software Engineering Laboratory <span>· Japan</span></dt><dd>Sushawapak Kancharoendee, Rujiphart Charatvaraphan</dd>
+            <dt>NAIST, in January <span>· Japan</span></dt><dd>Thanakrit Maneesawas, Komsan Kongwongsupak, Natpichsinee Puttiwarodom</dd>
+            <dt>NAIST, online</dt><dd>Narita Chadha, Petchpearploy Subhadrabandhu</dd>
+            <dt>JAIST, ReaLearn Lab <span>· Japan</span></dt><dd>Runchana Seesung, Siranut Akarawuthi, Nitit Ngamphotchanamongkol</dd>
+            <dt>JAIST, in December <span>· Japan</span></dt><dd>Chayanee Junplong (master&#x27;s student)</dd>
+            <dt>Osaka University, Software Engineering Laboratory <span>· Japan</span></dt><dd>Doungnapat Thiansukont, Pongpop Lapvikai</dd>
+            <dt>University of Bremen <span>· Germany</span></dt><dd>Bunradar Chatchaiyadech</dd>
+          </dl>
+          <a class="more-link" href="News.html#2023-06-summer-internship">Read the news →</a>
+        </div>
+      </article>
+      <article class="intern">
+        <img src="images/news/2021-06-naist-online-internships.jpg" alt="Natanon Ritta and Tasha Settewong with their NAIST certificates" width="640" height="400" loading="lazy">
+        <div>
+          <h3>Summer 2021 <span class="count-tag">2 students</span></h3>
+          <dl class="labs">
+            <dt>NAIST, online</dt><dd>Tasha Settewong, Natanon Ritta</dd>
+          </dl>
+          <a class="more-link" href="News.html#2021-06-naist-online-internships">Read the news →</a>
+        </div>
+      </article>
+      <article class="intern">
+        <img src="images/news/2019-12-iwesep-2019.jpg" alt="A SERU student presents an internship paper at IWESEP 2019 in Tokyo" width="640" height="400" loading="lazy">
+        <div>
+          <h3>Summer 2019 <span class="count-tag">4 students</span></h3>
+          <dl class="labs">
+            <dt>NAIST, Software Engineering Laboratory <span>· Japan</span></dt><dd>Thanadon Bunkerd, Noppadol Assavakamhaenghan, Tattiya Sakulniwat</dd>
+            <dt>University of Bremen <span>· Germany</span></dt><dd>Vara Arammongkolvichai</dd>
+          </dl>
+          <a class="more-link" href="News.html#2019-06-internships-2019">Read the news →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band white projects" id="projects">
+    <div class="wrap">
+      <div class="sec-head"><h2>Senior projects</h2><p>Undergraduates in the Faculty of ICT work on a project in teams of two or three. Labels show the papers and awards tied to each project.</p></div>
+      <div class="year">
+        <h3>2026</h3>
+        <ul class="cards">
+          <li><h4>A Second Look at Hallucinated Packages: What Models Do With the Names They Invent</h4><p class="team">Pundharee Puckdinukul, Natkrittar Maswongwiwat, Yu-Han Huang</p><p class="with">With NAIST</p><div class="foot"><span class="tag" title="A Second Look at Hallucinated Packages: What Models Do With the Names They Invent">SANER 2027</span> <a class="more-link" href="News.html#2026-12-saner-2027">Read the news →</a></div></li>
+          <li><h4>Can Commit and Contributor Behavior Reveal AI Coding Agents? An Empirical Study of Open-Source Repositories</h4><p class="team">Sarach Islam, Nithit Teeraworawit, Sahatsawat Nitjaphant</p><p class="with">With NAIST</p><div class="foot"><a class="more-link" href="News.html#2026-12-december-milestones">Read the news →</a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2025</h3>
+        <ul class="cards">
+          <li><h4>GitHub Pull Request Link Summarizer</h4><p class="team">Panya Trakoolgerntong, Arus Thienmee, Patsathorn Chadbanterng</p><p class="with">With Kyushu University</p><div class="foot"><span class="tag" title="Which Link Should I Look At First?: Automated Link Ranking in Code Reviews">APSEC 2026</span> <a class="tag" href="https://doi.org/10.1109/apsec66846.2025.00121" title="AILinkPreviewer: Enhancing Code Reviews with LLM-Powered Link Previews">APSEC 2025 ↗</a> <a class="more-link" href="News.html#2026-09-apsec">Read the news →</a></div></li>
+          <li><h4>DepSecLens: Dependency Security Summarizer</h4><p class="team">Chayanid Termphaiboon, Papopporn Thongnarintr, Thitapha Singtho</p><p class="with">With NAIST</p><div class="foot"><span class="tag prize">Honorable Mention, NSC 2026</span> <a class="tag" href="https://doi.org/10.1109/asew67777.2025.00055" title="Exploring the SECURITY.md in the Dependency Chain: Preliminary Analysis of the PyPI Ecosystem">ASEW 2025 ↗</a> <a class="more-link" href="News.html#2026-08-nsc">Read the news →</a></div></li>
+          <li><h4>Automated Software Requirement Quality Assessment and Recommendations</h4><p class="team">Thanakorn Inthongsuk, Chaosap Pongthawichai, Pantaree Balee</p></li>
+          <li><h4>Mining and Classifying Privacy-by-Design Requirements in Software Projects</h4><p class="team">Thitiwan Keattitat, Nuttipong Wattanaboonma, Kirana Teerachanatarn</p><p class="with">With Macquarie University</p></li>
+          <li><h4>Carbon Tracking Diary</h4><p class="team">Aleenta Tangcharoensukwong, Danai Suwantanee</p><p class="with">With Macquarie University</p></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2024</h3>
+        <ul class="cards">
+          <li><h4>Social Media Reactions to Open Source Promotions: AI-Powered GitHub Projects on Hacker News</h4><p class="team">Prachnachai Meakpaiboonwattana, Warittha Tarntong, Thai Mekratanavorakul</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/icsme64153.2025.00039" title="Social Media Reactions to Open Source Promotions: AI-Powered GitHub Projects on Hacker News">ICSME 2025 ↗</a> <a class="more-link" href="News.html#2025-06-icsme-2025">Read the news →</a></div></li>
+          <li><h4>NPC: Detecting and Explaining LLM-Generated Source Code</h4><p class="team">Pachanitha Saeheng, Chutweeraya Sriwilailak, Napat Boongaree</p><p class="with">With JAIST</p><div class="foot"><span class="tag">ICAART 2026</span> <a class="more-link" href="News.html#2025-12-npc-icaart">Read the news →</a></div></li>
+          <li><h4>PromptOps: Automated Tool for Testing LLMs</h4><p class="team">Chommakorn Sontesadisai, Chalisa Sae-Ngow, Jirateep Rudeerudchanawong</p><p class="with">With JAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/apsec66846.2025.00117" title="PromptOps: Automated Tool for Testing Trustworthiness of LLMs">APSEC 2025 ↗</a> <a class="more-link" href="News.html#2025-10-apsec-2025-tools">Read the news →</a></div></li>
+          <li><h4>Study of Security Policies in Software</h4><p class="team">Sushawapak Kancharoendee, Thanat Phichitphanphong, Chanikarn Jongyingyos</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1007/s10664-025-10794-z" title="Security by Documentation? Characterizing GitHub SECURITY.md Policy and Their Adoption in Python Libraries">EMSE 2026 ↗</a> <a class="tag" href="https://doi.org/10.1109/saner64311.2025.00076" title="On Categorizing Open Source Software Security Vulnerability Reporting Mechanisms on GitHub">SANER 2025 ↗</a> <a class="more-link" href="News.html#2025-12-emse-security-md">Read the news →</a></div></li>
+          <li><h4>Agile Games</h4><p class="team">Hao Huang, Napatara Wangthongthana, Chattawat Riyong</p></li>
+          <li><h4>TraceCraft: A Tool for ISO/IEC 29110 Traceability Management</h4><p class="team">Nattawut Khumto, Phumipat Tomyim, Pasin Thonguran</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/incit66780.2025.11276002" title="TraceCraft: A Tool for ISO/IEC 29110 Traceability Management">InCIT 2025 ↗</a> <a class="more-link" href="News.html#2025-09-tracecraft">Read the news →</a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2023</h3>
+        <ul class="cards">
+          <li><h4>A Study of Python Developer Competencies</h4><p class="team">Rujiphart Charatvaraphan, Bunradar Chatchaiyadech, Thitirat Sukijprasert</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/ase63991.2025.00359" title="PyGress: Tool for Analyzing the Progression of Code Proficiency in Python OSS Projects">ASE 2025 ↗</a> <a class="more-link" href="News.html#2025-09-pygress">Read the news →</a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2022</h3>
+        <ul class="cards">
+          <li><h4>Mining the Characteristics of Jupyter Notebooks in Data Science Projects</h4><p class="team">Tasha Settewong, Urisayar Kaewpichai, Vacharavich Jiravatvanich</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1007/s10664-026-10999-w" title="An Empirical Comparison of Jupyter Notebooks in Kaggle and GitHub Data Science Projects">EMSE 2026 ↗</a> <a class="tag" href="https://arxiv.org/abs/2304.05325" title="Mining the Characteristics of Jupyter Notebooks in Data Science Projects">MSR 2023 ↗</a> <a class="more-link" href="News.html#2026-10-emse-jupyter">Read the news →</a></div></li>
+          <li><h4>Automatically Recommending Relevant Code Cells in Jupyter Notebooks</h4><p class="team">Natanon Ritta, Veerakit Prasertpol, Paphon Sae-Wong</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/jcsse61278.2024.10613645" title="Typhon: Automatic Recommendation of Relevant Code Cells in Jupyter Notebooks">JCSSE 2024 ↗</a> <a class="more-link" href="News.html#2023-04-typhon-nsc">Read the news →</a></div></li>
+          <li><h4>Studying JavaScript Code Competency in Open-Source Projects</h4><p class="team">Thanakrit Maneesawas, Komsan Kongwongsupak, Natpichsinee Puttiwarodom</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/icsme58944.2024.00092" title="jscefr: A Framework to Evaluate the Code Proficiency for JavaScript">ICSME 2024 ↗</a> <a class="more-link" href="News.html#2024-08-jscefr">Read the news →</a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2021</h3>
+        <ul class="cards">
+          <li><h4>Microusity: Security Testing Tool for Backends for Frontends (BFF) Microservice Architecture</h4><p class="team">Chansida Makaranond, Pattarakrit Rattanukul, Pumipat Watanakulcharus</p><p class="with">With LINE MAN Wongnai</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/icpc58990.2023.00021" title="Microusity: A testing tool for Backends for Frontends (BFF) Microservice Systems">ICPC 2023 ↗</a> <a class="tag" href="https://github.com/MUICT-SERU/MICROUSITY">Code ↗</a> <a class="more-link" href="News.html#2023-02-microusity-icpc">Read the news →</a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2020</h3>
+        <ul class="cards">
+          <li><h4>Empirical Study of Gitcoin Bug Bounty</h4><p class="team">Arada Puengmongkolchaikit, Pandaree Chandra, Varuit Wuttisathit</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1016/j.jss.2023.111835" title="Studying the association between Gitcoin&#x27;s issues and resolving outcomes">JSS 2023 ↗</a> <a class="more-link" href="News.html#2023-09-jss-gitcoin">Read the news →</a></div></li>
+          <li><h4>Identifying Technical Debt in Open Source Projects</h4><p class="team">Saranphon Phaithoon, Patiphol Pussawong, Supakarn Wongnil</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/ase51524.2021.9678680" title="FixMe: A GitHub Bot for Detecting and Monitoring On-Hold Self-Admitted Technical Debt">ASE 2021 ↗</a> <a class="more-link" href="News.html#2021-07-fixme">Read the news →</a></div></li>
+          <li><h4>Automatic Checker for Outdated Stack Overflow Answers in Software Projects</h4><p class="team">Phattharapong Poolthong, Panaya Sirilertworakul, Kanika Wonwien</p></li>
+          <li><h4>Achilles: An Interactive Visualization of Transitive Security Vulnerabilities</h4><p class="team">Vipawan Jarukitpipat, Wachirayana Wanprasert, Klinton Chhun</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1145/3551349.3559526" title="V-Achilles: An Interactive Visualization of Transitive Security Vulnerabilities">ASE 2022 ↗</a> <a class="tag" href="https://doi.org/10.1109/jcsse61278.2024.10613740" title="See to Believe: Using Visualization to Motivate Updating Third-Party Dependencies">JCSSE 2024 ↗</a> <a class="tag" href="https://github.com/MUICT-SERU/Achilles">Code ↗</a> <a class="more-link" href="News.html#2022-10-v-achilles">Read the news →</a></div></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2019</h3>
+        <ul class="cards">
+          <li><h4>Software Naturalness Analysis</h4><p class="team">Thanadon Bunkerd, Benjaporn Inmoonnoy, Niramol Mongkonlikitkajohn</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/iwesep49350.2019.00010" title="How Do Contributors Impact Code Naturalness? An Exploratory Study of 50 Python Projects">IWESEP 2019 ↗</a> <a class="more-link" href="News.html#2019-12-iwesep-2019">Read the news →</a></div></li>
+          <li><h4>Merry: Web-based Code Clone Detection System Using Machine Learning</h4><p class="team">Vara Arammongkolvichai, Weekit Ausavaserenont, Wannaporn Vichaisri</p><p class="with">With University of Bremen</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/iwesep49350.2019.00014" title="Improving Clone Detection Precision Using Machine Learning Techniques">IWESEP 2019 ↗</a> <a class="tag" href="https://github.com/MUICT-SERU/SP2019-07-Merry">Code ↗</a> <a class="more-link" href="News.html#2019-12-iwesep-2019">Read the news →</a></div></li>
+          <li><h4>Teddy: Automated Tool for Detection and Suggestion of Pythonic Idiom Usage</h4><p class="team">Purit Phan-udom, Naruedon Wattanakul, Tattiya Sakulniwat</p><p class="with">With NAIST</p><div class="foot"><span class="tag prize">Best Tool Demo, ICSME 2020</span> <a class="tag" href="https://doi.org/10.1109/icsme46990.2020.00098" title="Teddy: Automatic Recommendation of Pythonic Idiom Usage for Pull-Based Software Projects">ICSME 2020 ↗</a> <a class="tag" href="https://github.com/MUICT-SERU/SP2019-08-TEDDY">Code ↗</a> <a class="more-link" href="News.html#2020-10-teddy-award">Read the news →</a></div></li>
+          <li><h4>Sprint2Vec: A Deep Learning-Based Model for Learning Vector Representation of Iterative Software Development</h4><p class="team">Thanachanok Siripittakul, Peerachai Banyongrakkul, Thayut Indramaha</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/tse.2024.3509016" title="Sprint2Vec: A Deep Characterization of Sprints in Iterative Software Development">TSE 2025 ↗</a> <a class="more-link" href="News.html#2024-11-sprint2vec-tse">Read the news →</a></div></li>
+          <li><h4>Bug Hunter v.2</h4><p class="team">Krissakorn Pruktharathikoon, Natcha Sirikunanon, Rapipat Udomgun</p><p class="with">With Monash University</p></li>
+        </ul>
+      </div>
+      <div class="year">
+        <h3>2018</h3>
+        <ul class="cards">
+          <li><h4>Requirement and Design Self-Admitted Technical Debt Detection</h4><p class="team">Sahawat Sintoplertchaikul, Napat Srisermphoak, Supatsara Wattanakriengkrai</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/apsec48747.2019.00050" title="Automatic Classifying Self-Admitted Technical Debt Using N-Gram IDF">APSEC 2019 ↗</a> <a class="tag" href="https://doi.org/10.1109/iwesep.2018.00010" title="Identifying design and requirement self-admitted technical debt using N-gram IDF">IWESEP 2018 ↗</a></div></li>
+          <li><h4>Software Component Recommendation System</h4><p class="team">Pacawat Kangwanwisit, Thitinun Chotigavanich, Jitkanya Tiawsawat</p><p class="with">With NAIST</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/jcsse54890.2022.9836311" title="A component recommendation model for issues in software projects">JCSSE 2022 ↗</a> <a class="more-link" href="News.html#2022-06-jcsse-2022">Read the news →</a></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="masters">
+    <div class="wrap">
+      <div class="sec-head"><h2>Master's graduates</h2></div>
+      <ul class="cards three">
+        <li><h4>Krittanan Jipimai</h4><p class="with">Defended in 2024</p><p class="team">Studying Computational Notebooks in Data Science Projects on GitHub</p><div class="foot"><a class="tag" href="https://doi.org/10.1007/s10664-026-10999-w" title="An Empirical Comparison of Jupyter Notebooks in Kaggle and GitHub Data Science Projects">EMSE 2026 ↗</a> <a class="more-link" href="News.html#2024-12-msc-defenses">Read the news →</a></div></li>
+        <li><h4>Dan M. Kazimoto</h4><p class="with">Defended in 2024</p><p class="team">DEV-EYE: A Tool for Monitoring Bus Factor Using Commit History</p><div class="foot"><a class="tag" href="https://doi.org/10.1109/apsec65559.2024.00060" title="DEV-EYE: A Tool for Monitoring Bus Factor Using Commit History">APSEC 2024 ↗</a> <a class="more-link" href="News.html#2024-12-msc-defenses">Read the news →</a></div></li>
+        <li><h4>Chayanee Junplong</h4><p class="with">Defended in 2024</p><p class="team">LLMs for Human-Interpretable Explanation in Code Clone Detection</p><div class="foot"><a class="tag" href="News.html#2025-09-clone-explanation">APSEC 2025</a> <a class="more-link" href="News.html#2024-10-chayanee-defense">Read the news →</a></div></li>
+      </ul>
+      <p class="foot-note">Our current doctoral and master's students are in the <a class="more-link" href="./#people">People section</a> of the home page.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="images/seru-mark.png" alt="" width="30" height="29"><span class="name">SERU</span></div>
+    <p>Software Engineering Research Unit · Established 19 October 2018</p>
+    <p>Faculty of Information and Communication Technology, Mahidol University</p>
+    <p>999 Phuttamonthon 4 Road, Salaya, Nakhon Pathom 73170, Thailand</p>
+    <p style="margin-top:12px;"><a href="mailto:morakot.cho@mahidol.ac.th">morakot.cho@mahidol.ac.th</a> · <a href="https://www.facebook.com/muict.seru">Facebook</a> · <a href="https://github.com/MUICT-SERU">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){ var open=menu.classList.toggle('open'); btn.setAttribute('aria-expanded',open); });
+  menu.addEventListener('click',function(e){ if(e.target.tagName==='A'){ menu.classList.remove('open'); btn.setAttribute('aria-expanded',false); } });
+</script>
+</body>
+</html>
