@@ -98,6 +98,16 @@
   .badge{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--navy);padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);}
   .badge.sjr{background:var(--navy-soft);border-color:var(--navy-soft);}
   .badge.core{background:var(--teal-soft);border-color:var(--teal-soft);}
+
+  /* the address of one paper, and its code or data link */
+  .pubs li.paper{grid-template-columns:96px 1fr 32px;scroll-margin-top:112px;}
+  .pubs li.paper.on{background:var(--teal-soft);box-shadow:0 0 0 14px var(--teal-soft);border-top-color:transparent;border-radius:4px;}
+  .pubs li.paper.on + li{border-top-color:transparent;}
+  .anchor{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#fff;border:1px solid var(--line);transition:color .15s,border-color .15s;}
+  .anchor:hover{color:var(--teal-ink);border-color:var(--teal);}
+  .anchor svg{width:16px;height:16px;}
+  .res{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--teal-ink);background:#fff;border:1px solid var(--teal);padding:4px 12px;border-radius:999px;transition:background .15s,color .15s;}
+  .res:hover{background:var(--teal-ink);color:#fff;}
   .empty{text-align:center;color:var(--muted);margin:20px 0;}
   .back{text-align:center;margin-top:44px;}
   .link{display:inline-block;font-weight:700;color:var(--teal-ink);background:#fff;border:2px solid var(--teal);padding:10px 22px;border-radius:999px;transition:background .15s,color .15s;}
@@ -144,6 +154,9 @@
     .count{text-align:left;}
     .pubs{padding:4px 18px;}
     .pubs li{grid-template-columns:1fr;gap:8px;}
+    .pubs li.paper{grid-template-columns:1fr;position:relative;}
+    .pubs li.paper.on{box-shadow:0 0 0 10px var(--teal-soft);}
+    .paper .anchor{position:absolute;top:18px;right:0;}
     .pub-tag{justify-self:start;padding:5px 14px;}
     .awards .pubs li.pic{grid-template-columns:1fr;}
     .award-img{order:-1;width:100%;max-width:340px;}
@@ -175,7 +188,7 @@
 
   <section class="page-head">
     <div class="wrap">
-      <div class="head"><span class="orn"></span><h1>Publications</h1><p>This list covers papers by current SERU members from 2018 on, newest first. Badges mark papers at top venues, and papers outside a main research track, such as tool demos and short papers, name their track after the venue.</p></div>
+      <div class="head"><span class="orn"></span><h1>Publications</h1><p>This list covers papers by current SERU members from 2018 on, newest first. Badges mark papers at top venues, and papers outside a main research track, such as tool demos and short papers, name their track after the venue. A Code or Data link opens the material that the authors share with a paper.</p></div>
       <ul class="stats">
         <li class="stat"><b data-stat="total">80</b><span class="l">Publications since 2018</span></li>
         <li class="stat"><b data-stat="papers_at_a_top_venue">35</b><span class="l">At top venues</span></li>
@@ -259,13 +272,16 @@
     function kind(label){ return label.indexOf('SJR')===0?'sjr':label.indexOf('CORE')===0?'core':'gs'; }
     function plural(n){ return n+(n===1?' paper':' papers'); }
     function matches(p,cat){ return !cat||p.category===cat; }
+    var chain='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
     function item(p){
       var title=p.link?'<a href="'+esc(p.link)+'">'+esc(p.title)+'</a>':esc(p.title);
       var authors=p.authors.map(function(a){ return members[a]?'<strong>'+esc(a)+'</strong>':esc(a); }).join(', ');
       var badges=p.badges.map(function(b){ return '<span class="badge '+kind(b.label)+'" title="'+esc(b.note)+'">'+esc(b.label)+'</span>'; }).join('');
-      return '<li><div class="pub-tag">'+esc(p.short)+'</div><div class="pub-body"><div class="t">'+title+'</div>'+
+      var res=(p.resources||[]).map(function(r){ return '<a class="res" href="'+esc(r.url)+'" aria-label="'+esc(r.label+' for '+p.title)+'">'+esc(r.label)+'</a>'; }).join('');
+      return '<li class="paper" id="'+esc(p.id)+'"><div class="pub-tag">'+esc(p.short)+'</div><div class="pub-body"><div class="t">'+title+'</div>'+
         '<div class="au">'+authors+'</div><div class="a">'+esc(p.venue)+(p.track?', '+esc(p.track):'')+'</div>'+
-        (badges?'<div class="badges">'+badges+'</div>':'')+'</div></li>';
+        (badges||res?'<div class="badges">'+badges+res+'</div>':'')+'</div>'+
+        '<a class="anchor" href="#'+esc(p.id)+'" title="Link to this paper" aria-label="'+esc('Link to this paper, '+p.title)+'">'+chain+'</a></li>';
     }
     function render(){
       var shown=papers.filter(function(p){ return matches(p,state.cat); }), html='', year=null, n=0;
@@ -288,6 +304,18 @@
     }
     chips.forEach(function(c){ c.addEventListener('click',function(){ state.cat=c.getAttribute('data-cat'); render(); }); });
     render();
+    // an address such as Publications.html#tse-2025-sprint2vec shows the list and marks that paper
+    function openPaper(){
+      var id=location.hash.slice(1), p=papers.filter(function(q){ return q.id===id; })[0], old=list.querySelector('.on');
+      if(old) old.classList.remove('on');
+      if(!p) return null;
+      if(!matches(p,state.cat)){ state.cat=''; render(); }
+      var el=document.getElementById(id); el.classList.add('on'); el.scrollIntoView(); return el;
+    }
+    window.addEventListener('hashchange',openPaper);
+    var first=openPaper();
+    // the web fonts change the line breaks above the paper, so go to it once more when they have loaded
+    if(first && document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ first.scrollIntoView(); });
   })();
 </script>
 </body>
