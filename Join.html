@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join us · SERU, Mahidol University</title>
+<meta name="description" content="How to join SERU, the Software Engineering Research Unit at the Faculty of ICT, Mahidol University, as an undergraduate, a master&#x27;s student, or a PhD student.">
+<meta property="og:title" content="Join SERU, Mahidol University">
+<meta property="og:description" content="How to join SERU, the Software Engineering Research Unit at the Faculty of ICT, Mahidol University, as an undergraduate, a master&#x27;s student, or a PhD student.">
+<meta property="og:image" content="https://muict-seru.github.io/images/seru-logo.png">
+<meta property="og:url" content="https://muict-seru.github.io/Join.html">
+<meta name="theme-color" content="#1B315D">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F9F9;
+    --navy:#1B315D;      /* SERU navy, from the logo */
+    --teal:#15ADA5;      /* SERU teal, from the logo */
+    --teal-ink:#0B7F79;
+    --teal-soft:#E1F4F3;
+    --navy-soft:#E7ECF4;
+    --yellow:#FEE000;    /* SERU yellow, from the logo */
+    --grey:#D6D6D6;      /* SERU grey, from the logo */
+    --text:#2B3850;
+    --muted:#5A687D;
+    --line:#DDEAEA;
+    --maxw:1120px;
+    --head:'Poppins',system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+    --body:'Nunito Sans',system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+    --shadow:0 10px 30px rgba(27,49,93,.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;}
+  h1,h2,h3{font-family:var(--head);color:var(--navy);}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  /* floating pill nav */
+  header.nav{position:sticky;top:14px;z-index:50;padding:0 20px;}
+  .nav-inner{position:relative;max-width:var(--maxw);margin:0 auto;height:62px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-radius:999px;box-shadow:0 8px 30px rgba(27,49,93,.12);padding:0 10px 0 20px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand img{width:32px;height:auto;display:block;}
+  .brand .name{font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:3px;color:var(--navy);}
+  nav.links{display:flex;align-items:center;gap:4px;}
+  nav.links a{font-weight:700;font-size:15px;color:var(--navy);padding:9px 14px;border-radius:999px;transition:background .15s,color .15s;}
+  nav.links a:hover,nav.links a.active{background:var(--teal-soft);color:var(--teal-ink);}
+  nav.links a.pill{background:var(--teal);color:#fff;padding:10px 20px;margin-left:6px;}
+  nav.links a.pill:hover{background:var(--teal-ink);color:#fff;}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:10px 12px;}
+  .menu-btn span{display:block;width:22px;height:2px;background:var(--navy);margin:4px 0;border-radius:2px;}
+
+  /* page head */
+  .page-head{padding:64px 0 60px;}
+  .head{text-align:center;margin:0 auto 40px;max-width:64ch;}
+  .orn{display:inline-flex;align-items:center;margin-bottom:14px;}
+  .orn::before{content:"";width:56px;height:8px;border-radius:8px;background:var(--teal);}
+  .orn::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--yellow);margin-left:-4px;box-shadow:0 0 0 4px var(--bg);}
+  .head h1{font-weight:700;font-size:clamp(32px,4.4vw,46px);letter-spacing:-.015em;line-height:1.12;margin:0;}
+  .head p{color:var(--muted);margin:14px 0 0;}
+
+  /* summary counts */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;margin:0;padding:0;}
+  .stat{background:#fff;border-radius:22px;padding:22px 24px 24px;box-shadow:0 4px 16px rgba(27,49,93,.06);}
+  .stat::before{content:"";display:block;width:30px;height:6px;border-radius:6px;background:var(--teal);margin-bottom:16px;}
+  .stat b{display:block;font-family:var(--head);font-weight:600;font-size:40px;line-height:1.05;color:var(--navy);font-variant-numeric:proportional-nums;}
+  .stat .l{display:block;font-weight:700;color:var(--text);font-size:15.5px;line-height:1.35;margin-top:8px;}
+  .stat .s{display:block;color:var(--muted);font-size:14px;margin-top:2px;}
+  .stat-note{max-width:80ch;margin:18px auto 0;text-align:center;color:var(--muted);font-size:14px;line-height:1.55;}
+
+  /* filters */
+  section.list{background:#fff;padding:56px 0 80px;}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:0 0 14px;}
+  .chip{font-family:var(--body);font-weight:700;font-size:14.5px;line-height:1.3;color:var(--navy);background:#fff;border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+  .chip:hover{border-color:var(--teal);}
+  .chip span{color:var(--muted);margin-left:4px;}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .chip[aria-pressed="true"] span{color:#CFDAE8;}
+  .count{text-align:center;color:var(--muted);font-size:14.5px;margin:0 0 34px;}
+
+  /* list by year */
+  .year + .year{margin-top:44px;}
+  .year h2{font-weight:600;font-size:26px;line-height:1.2;margin:0 0 14px;display:flex;align-items:center;gap:12px;}
+  .year h2 span{font-family:var(--body);font-size:13.5px;font-weight:700;color:var(--navy);background:var(--navy-soft);padding:3px 12px;border-radius:999px;}
+  .pubs{list-style:none;margin:0;padding:8px 30px;background:#fff;border-radius:26px;box-shadow:var(--shadow);}
+  .pubs li{display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:start;}
+  .pubs li:first-child{border-top:0;}
+  .pub-tag{background:var(--navy);color:#fff;font-family:var(--head);font-weight:600;font-size:12.5px;text-align:center;padding:5px 4px;border-radius:999px;margin-top:2px;}
+  .pubs li:nth-child(even) .pub-tag{background:var(--teal-ink);}
+  .pub-body .t{font-family:var(--head);font-weight:600;color:var(--navy);font-size:16.5px;line-height:1.4;}
+  .pub-body .t a:hover{color:var(--teal-ink);}
+  .pub-body .au{font-size:15px;line-height:1.5;margin-top:5px;}
+  .pub-body .au strong{color:var(--navy);font-weight:700;}
+  .pub-body .a{color:var(--muted);font-size:15px;margin-top:2px;}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .badge{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--navy);padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);}
+  .badge.sjr{background:var(--navy-soft);border-color:var(--navy-soft);}
+  .badge.core{background:var(--teal-soft);border-color:var(--teal-soft);}
+
+  /* the address of one paper, and its code or data link */
+  .pubs li.paper{grid-template-columns:96px 1fr 32px;scroll-margin-top:112px;}
+  .pubs li.paper.on{background:var(--teal-soft);box-shadow:0 0 0 14px var(--teal-soft);border-top-color:transparent;border-radius:4px;}
+  .pubs li.paper.on + li{border-top-color:transparent;}
+  .anchor{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:#fff;border:1px solid var(--line);transition:color .15s,border-color .15s;}
+  .anchor:hover{color:var(--teal-ink);border-color:var(--teal);}
+  .anchor svg{width:16px;height:16px;}
+  .res{font-size:12.5px;font-weight:700;line-height:1.2;color:var(--teal-ink);background:#fff;border:1px solid var(--teal);padding:4px 12px;border-radius:999px;transition:background .15s,color .15s;}
+  .res:hover{background:var(--teal-ink);color:#fff;}
+  .empty{text-align:center;color:var(--muted);margin:20px 0;}
+  .back{text-align:center;margin-top:44px;}
+  .link{display:inline-block;font-weight:700;color:var(--teal-ink);background:#fff;border:2px solid var(--teal);padding:10px 22px;border-radius:999px;transition:background .15s,color .15s;}
+  .link:hover{background:var(--teal);color:#fff;}
+  .jump{text-align:center;margin:24px 0 0;}
+
+  /* awards */
+  section.awards{padding:64px 0 80px;}
+  .head h2{font-weight:700;font-size:clamp(28px,3.6vw,38px);letter-spacing:-.01em;line-height:1.15;margin:0;}
+  .awards h3{font-weight:600;font-size:21px;line-height:1.3;margin:0 0 14px;}
+  .awards .pubs + h3{margin-top:44px;}
+  .award-link{display:inline-block;margin-top:6px;font-weight:700;font-size:14.5px;color:var(--teal-ink);}
+  .award-link:hover{color:var(--navy);}
+  .awards .pubs li.pic{grid-template-columns:96px 1fr 176px;}
+  .award-img{display:block;width:176px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--teal-soft);}
+
+  /* footer */
+  footer{padding:54px 0 60px;text-align:center;color:var(--muted);font-size:15px;}
+  footer .brand{justify-content:center;margin-bottom:12px;}
+  footer a{color:var(--navy);font-weight:700;}
+  footer a:hover{color:var(--teal-ink);}
+  footer p{margin:4px 0;}
+
+  @media (max-width:960px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .menu-btn{display:block;}
+    nav.links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(27,49,93,.15);padding:12px;}
+    nav.links.open a{padding:12px 16px;}
+    nav.links.open a.pill{text-align:center;margin:6px 0 0;}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px;}
+    header.nav{padding:0 10px;}
+    .page-head{padding:44px 0 44px;}
+    .stats{gap:12px;}
+    .stat{padding:18px 16px 20px;border-radius:18px;}
+    .stat::before{margin-bottom:12px;}
+    .stat b{font-size:34px;}
+    .stat .l{font-size:14.5px;}
+    .filters{justify-content:flex-start;}
+    .count{text-align:left;}
+    .pubs{padding:4px 18px;}
+    .pubs li{grid-template-columns:1fr;gap:8px;}
+    .pubs li.paper{grid-template-columns:1fr;position:relative;}
+    .pubs li.paper.on{box-shadow:0 0 0 10px var(--teal-soft);}
+    .paper .anchor{position:absolute;top:18px;right:0;}
+    .pub-tag{justify-self:start;padding:5px 14px;}
+    .awards .pubs li.pic{grid-template-columns:1fr;}
+    .award-img{order:-1;width:100%;max-width:340px;}
+  }
+
+  /* join page */
+  nav.links a.pill.active{background:var(--teal-ink);color:#fff;}
+  .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px;}
+  .jump a{font-weight:700;font-size:14.5px;color:var(--navy);background:#fff;border:1px solid var(--line);padding:7px 16px;border-radius:999px;transition:border-color .15s,color .15s;}
+  .jump a:hover{border-color:var(--teal);color:var(--teal-ink);}
+  .page-head .head{margin-bottom:0;}
+  section.band{padding:64px 0 72px;}
+  section.band.white{background:#fff;}
+  section[id]{scroll-margin-top:70px;}
+  .sec-head{max-width:66ch;margin:0 auto 34px;text-align:center;}
+  .sec-head h2{font-weight:700;font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:0;}
+  .sec-head p{color:var(--muted);margin:12px 0 0;}
+  .more-link{font-weight:700;font-size:15px;color:var(--teal-ink);}
+  .more-link:hover{color:var(--navy);}
+  .facts{list-style:none;margin:0;padding:0;}
+  .facts li{position:relative;padding:0 0 0 18px;font-size:16px;line-height:1.5;}
+  .facts li + li{margin-top:9px;}
+  .facts li::before{content:"";position:absolute;left:0;top:.56em;width:8px;height:8px;border-radius:50%;background:var(--teal);}
+  .btn{display:inline-block;text-align:center;padding:13px 26px;border-radius:999px;font-weight:700;font-size:15.5px;transition:background .15s,color .15s,border-color .15s;}
+  .btn-teal{background:var(--teal);border:2px solid var(--teal);color:#fff;}
+  .btn-teal:hover{background:var(--teal-ink);border-color:var(--teal-ink);}
+  .btn-white{border:2px solid rgba(255,255,255,.7);color:#fff;}
+  .btn-white:hover{background:#fff;color:var(--navy);}
+  .btn-line{border:2px solid var(--teal);color:var(--teal-ink);background:#fff;}
+  .btn-line:hover{background:var(--teal);color:#fff;}
+  button.btn{font-family:var(--body);cursor:pointer;line-height:1.3;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;}
+
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;margin:0;padding:0;}
+  .ways > li{background:var(--bg);border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column;}
+  .level{align-self:flex-start;font-size:13.5px;font-weight:700;line-height:1.3;color:var(--navy);background:var(--navy-soft);padding:4px 12px;border-radius:999px;}
+  .ways h3{font-weight:600;font-size:21px;line-height:1.3;margin:12px 0 8px;}
+  .ways p{margin:0 0 16px;font-size:16px;line-height:1.55;}
+  .ways .proof{margin:18px 0 16px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;}
+  .ways .links{display:flex;flex-direction:column;gap:6px;margin:auto 0 0;}
+
+  .rounds{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:26px;box-shadow:var(--shadow);overflow:hidden;font-size:16px;line-height:1.45;}
+  .rounds th,.rounds td{text-align:left;padding:17px 22px;border-top:1px solid var(--line);vertical-align:top;}
+  .rounds thead th{border-top:0;font-size:14px;color:var(--muted);font-weight:700;padding-bottom:12px;}
+  .rounds tbody th{font-family:var(--head);font-weight:600;color:var(--navy);}
+  .rounds .state{display:inline-block;margin-left:10px;font-family:var(--body);font-size:12.5px;font-weight:700;line-height:1.2;padding:4px 10px;border-radius:999px;background:var(--navy-soft);color:var(--navy);white-space:nowrap;}
+  .rounds tr.is-open .state{background:var(--yellow);}
+  .rounds tr.is-past td,.rounds tr.is-past th{color:var(--muted);}
+  .foot-note{text-align:center;color:var(--muted);font-size:15px;margin:22px auto 0;max-width:80ch;}
+  .center{text-align:center;margin:26px 0 0;}
+
+  .send{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .send > div{background:var(--bg);border-radius:24px;padding:26px 28px;}
+  .send h3{font-weight:600;font-size:20px;line-height:1.3;margin:0 0 14px;}
+  .send p{margin:16px 0 0;color:var(--muted);font-size:15.5px;line-height:1.55;}
+  .send a:not(.btn){color:var(--teal-ink);font-weight:700;}
+
+  .team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;list-style:none;margin:0;padding:0;}
+  .team li{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 4px 16px rgba(27,49,93,.06);}
+  .team img{flex:none;width:76px;height:76px;object-fit:cover;border-radius:50%;border:4px solid var(--teal);background:#fff;}
+  .team h3{font-weight:600;font-size:17px;line-height:1.3;margin:2px 0 2px;}
+  .team .role{color:var(--muted);font-size:14.5px;margin:0 0 8px;}
+  .team .does{margin:0 0 8px;font-size:15.5px;line-height:1.5;}
+
+  .contact{max-width:760px;margin:0 auto;background:var(--teal-soft);border-radius:24px;padding:30px 34px;text-align:center;}
+  .contact p{margin:0;}
+  .contact .addr{display:inline-block;font-family:var(--head);font-weight:600;font-size:clamp(17px,2.4vw,22px);color:var(--navy);user-select:all;margin-top:6px;overflow-wrap:anywhere;}
+  .contact .cta-row{justify-content:center;margin-top:20px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  @media (max-width:960px){
+    .ways,.team{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .send{grid-template-columns:1fr;}
+    .rounds thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+    .rounds,.rounds tbody,.rounds tr,.rounds th,.rounds td{display:block;}
+    .rounds tr{padding:18px 20px;border-top:1px solid var(--line);}
+    .rounds tr:first-child{border-top:0;}
+    .rounds th,.rounds td{border:0;padding:0;}
+    .rounds tbody th{font-size:17.5px;margin-bottom:6px;}
+    .rounds td{display:flex;gap:12px;padding:3px 0;}
+    .rounds td::before{content:attr(data-label);flex:0 0 104px;color:var(--muted);font-size:14.5px;}
+  }
+  @media (max-width:560px){
+    section.band{padding:48px 0 54px;}
+    .ways > li,.send > div{padding:20px 20px 22px;}
+    .contact{padding:26px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="./" aria-label="SERU home">
+      <img src="images/seru-mark.png" alt="" width="32" height="31">
+      <span class="name">SERU</span>
+    </a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="links" id="menu">
+      <a href="News.html">News</a>
+      <a href="Research.html">Research</a>
+      <a href="./#people">People</a>
+      <a href="Publications.html">Publications</a>
+      <a href="Seminars.html">Seminars</a>
+      <a href="./#partners">Partners</a>
+      <a class="pill active" href="Join.html" aria-current="page">Join us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <div class="head">
+        <span class="orn"></span>
+        <h1>Join us</h1>
+        <p>We do research on software engineering with undergraduate, master's, and PhD students. This page shows the ways to join us and what to send.</p>
+      </div>
+      <p class="jump"><a href="#ways">Ways to join</a><a href="#dates">Application dates</a><a href="#message">First message</a><a href="#contact">Contact</a></p>
+    </div>
+  </section>
+
+  <section class="band white" id="ways">
+    <div class="wrap">
+      <div class="sec-head"><h2>Ways to join</h2></div>
+      <ul class="ways">
+        <li><span class="level">Undergraduate</span><h3>Senior project and internship</h3><p>Students in the ICT and DST programmes do their senior project with us. Many start it with a summer internship at a partner lab in Japan.</p><ul class="facts"><li>A team of three students that stays together for the senior project</li><li>An internship after the third year, or after the second for strong students</li><li>12 weeks at NAIST, The University of Osaka, or Kyushu University</li><li>A GPA of 3.00 or higher, and 3.20 for NAIST</li><li>Applications on the faculty's website from late October to mid-November</li></ul><p class="proof">Since 2018, 24 of our 31 senior projects have led to a paper, and 23 ran with a partner lab or company.</p><div class="links"><a class="more-link" href="Students.html#projects">Students and their projects →</a><a class="more-link" href="https://www.ict.mahidol.ac.th/en/student/internship/internshipexchange-abroad/">Calls for internships abroad →</a></div></li>
+        <li><span class="level">Master&#x27;s</span><h3>Master&#x27;s thesis</h3><p>The M.Sc. in Computer Science takes two years. Choose the plan with a thesis to do research with us.</p><ul class="facts"><li>A bachelor's degree in computing, electrical engineering, mathematics, physics, or a related field</li><li>A GPA of 2.50 or higher</li><li>An English test score that meets the faculty's requirement</li></ul><p class="proof">Current thesis topics include green software engineering and human-AI collaboration in software development.</p><div class="links"><a class="more-link" href="./#people">Our current students →</a><a class="more-link" href="https://www.ict.mahidol.ac.th/en/programs/comscience/">Programme page →</a></div></li>
+        <li><span class="level">PhD</span><h3>Doctoral research</h3><p>The PhD in Computer Science is taught in English. It takes three years after a master&#x27;s degree and four after a bachelor&#x27;s.</p><ul class="facts"><li>A GPA of 3.00 or higher, and 3.50 for the plans without coursework</li><li>A peer-reviewed paper, or in most plans one to three years of research or development work</li><li>An English test score that meets the graduate school's requirement</li><li><a class="more-link" href="News.html#2026-01-naist-double-degree">A doctoral double degree with NAIST</a> in Japan, signed in January 2026</li></ul><p class="proof">Dan M. Kazimoto finished a master&#x27;s degree with us in 2024 and continued to a PhD on AI agents and software releases.</p><div class="links"><a class="more-link" href="Research.html">Our research themes →</a><a class="more-link" href="https://www.ict.mahidol.ac.th/en/programs/phd-computerscience/">Programme page →</a></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="dates">
+    <div class="wrap">
+      <div class="sec-head"><h2>Application dates for graduate study</h2><p>The master's and PhD programmes share these dates. You apply online through the Faculty of Graduate Studies.</p></div>
+      <table class="rounds">
+        <thead><tr><th scope="col">Round</th><th scope="col">Applications</th><th scope="col">Interview</th><th scope="col">Results</th><th scope="col">First classes</th></tr></thead>
+        <tbody>
+          <tr data-open="2026-12-01" data-close="2027-01-31"><th scope="row">Round 2</th><td data-label="Applications">1 December 2026 to 31 January 2027</td><td data-label="Interview">24 February 2027</td><td data-label="Results">5 March 2027</td><td data-label="First classes">August 2027</td></tr>
+          <tr data-open="2027-02-01" data-close="2027-03-31"><th scope="row">Round 3</th><td data-label="Applications">1 February to 31 March 2027</td><td data-label="Interview">25 April 2027</td><td data-label="Results">11 May 2027</td><td data-label="First classes">August 2027</td></tr>
+          <tr data-open="2027-04-01" data-close="2027-05-31"><th scope="row">Round 4</th><td data-label="Applications">1 April to 31 May 2027</td><td data-label="Interview">22 June 2027</td><td data-label="Results">8 July 2027</td><td data-label="First classes">August 2027</td></tr>
+          <tr data-open="2027-07-01" data-close="2027-09-30"><th scope="row">Second semester</th><td data-label="Applications">1 July to 30 September 2027</td><td data-label="Interview">22 October 2027</td><td data-label="Results">9 November 2027</td><td data-label="First classes">January 2028</td></tr>
+        </tbody>
+      </table>
+      <p class="foot-note" id="rounds-over" hidden>All of these rounds have closed. The faculty's programme pages show the next ones.</p>
+      <p class="center"><a class="btn btn-line" href="https://graduate.mahidol.ac.th/inter/prospective-students/?new=graduate-study-information">Apply online</a></p>
+      <p class="foot-note">The faculty considers scholarships for PhD students case by case, and you ask for one in the application form. The Faculty of Graduate Studies also lists <a class="more-link" href="https://graduate.mahidol.ac.th/inter/prospective-students/?p=scholarship">scholarships for graduate students</a>.</p>
+    </div>
+  </section>
+
+  <section class="band white" id="message">
+    <div class="wrap">
+      <div class="sec-head"><h2>First message</h2><p>Write to us before you apply, so we can see whether your topic fits our work. Research skill matters most, both for admission and for a scholarship.</p></div>
+      <div class="send">
+        <div><h3>From a graduate applicant</h3><ul class="facts"><li>Your CV and your transcript</li><li>Research you have done, such as a thesis or a project, with links to papers, reports, or code</li><li>One page on a problem you want to study, with one or two recent papers behind it</li><li>Your English test score, if you have one</li><li>Your plan to pay for the study, such as a scholarship you will apply for</li></ul><p>If the topic fits our work, the next step is a full proposal of six to seven pages.</p></div>
+        <div><h3>From an undergraduate team</h3><ul class="facts"><li>The name, programme, and year of each member</li><li>Your grades, and a project you have built with a link to its code</li><li>One or two of our <a href="Research.html">research themes</a> that interest you</li><li>The partner lab you want to join, if you plan an internship</li></ul><p>Write to us by early October if you plan an internship, because the faculty's first round closes in mid-November.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="staff">
+    <div class="wrap">
+      <div class="sec-head"><h2>Our staff</h2></div>
+      <ul class="team">
+        <li><img src="images/team/thanwadee-sunetnanta.jpg" alt="Thanwadee Sunetnanta" width="76" height="76" loading="lazy"><div><h3>Thanwadee Sunetnanta</h3><p class="role">Assistant Professor</p><p class="does">Software process, software security, and software engineering for data science</p><a class="more-link" href="https://murex.mahidol.ac.th/en/persons/thanwadee-sunetnanta/">MUREx profile →</a></div></li>
+        <li><img src="images/team/morakot-choetkiertikul-nsc.jpg" alt="Morakot Choetkiertikul" width="76" height="76" loading="lazy"><div><h3>Morakot Choetkiertikul</h3><p class="role">Assistant Professor</p><p class="does">Software analytics, AI agents in software teams, and software security</p><a class="more-link" href="https://morakotch.github.io/">Personal website →</a></div></li>
+        <li><img src="images/team/pattaraporn-sangaroonsilp.jpg" alt="Pattaraporn Sangaroonsilp" width="76" height="76" loading="lazy"><div><h3>Pattaraporn Sangaroonsilp</h3><p class="role">Lecturer</p><p class="does">Privacy and data protection in software, and AI-assisted software development</p><a class="more-link" href="https://scholar.google.com/citations?user=chD3uncAAAAJ&amp;hl=en">Google Scholar →</a></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band white" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><h2>Contact</h2></div>
+      <div class="contact">
+        <p>Send your message to</p>
+        <p><span class="addr">morakot.cho@mahidol.ac.th</span></p>
+        <div class="cta-row"><button type="button" class="btn btn-line" id="copy-addr">Copy address</button><a class="btn btn-teal" href="mailto:morakot.cho@mahidol.ac.th?subject=Joining%20SERU">Open in email app</a></div>
+        <span class="sr-only" id="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><img src="images/seru-mark.png" alt="" width="30" height="29"><span class="name">SERU</span></div>
+    <p>Software Engineering Research Unit · Established 19 October 2018</p>
+    <p>Faculty of Information and Communication Technology, Mahidol University</p>
+    <p>999 Phuttamonthon 4 Road, Salaya, Nakhon Pathom 73170, Thailand</p>
+    <p style="margin-top:12px;"><a href="mailto:morakot.cho@mahidol.ac.th">morakot.cho@mahidol.ac.th</a> · <a href="https://www.facebook.com/muict.seru">Facebook</a> · <a href="https://github.com/MUICT-SERU">GitHub</a></p>
+  </div>
+</footer>
+
+<script>
+  var btn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
+  btn.addEventListener('click',function(){ var open=menu.classList.toggle('open'); btn.setAttribute('aria-expanded',open); });
+  menu.addEventListener('click',function(e){ if(e.target.tagName==='A'){ menu.classList.remove('open'); btn.setAttribute('aria-expanded',false); } });
+  // mark each application round as open or closed on the visitor's date
+  (function(){
+    var d=new Date(), today=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2), left=0;
+    document.querySelectorAll('.rounds tbody tr').forEach(function(r){
+      var past=today>r.getAttribute('data-close'), open=!past && today>=r.getAttribute('data-open');
+      if(!past) left++;
+      if(past||open){ r.classList.add(past?'is-past':'is-open'); var s=document.createElement('span'); s.className='state'; s.textContent=past?'Closed':'Open now'; r.querySelector('th').appendChild(s); }
+    });
+    if(!left) document.getElementById('rounds-over').hidden=false;
+  })();
+  // copy the address, and select it instead when the browser blocks copying
+  (function(){
+    var b=document.getElementById('copy-addr'), note=document.getElementById('copy-status'), addr=document.querySelector('.contact .addr'), settled=false;
+    function show(label, said, ms){ b.textContent=label; note.textContent=said; setTimeout(function(){ b.textContent='Copy address'; note.textContent=''; },ms); }
+    function pick(){ var r=document.createRange(); r.selectNodeContents(addr); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    function once(fn){ return function(){ if(!settled){ settled=true; fn(); } }; }
+    function done(){ show('Copied','Address copied',2000); }
+    function byHand(){ pick(); var ok=false; try{ ok=document.execCommand('copy'); }catch(err){} if(ok) done(); else show('Press Ctrl+C or \u2318C','Address selected, copy it with the keyboard',5000); }
+    b.addEventListener('click',function(){
+      settled=false;
+      setTimeout(once(byHand),1000);
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr.textContent).then(once(done),once(byHand)); } else { once(byHand)(); }
+    });
+  })();
+</script>
+</body>
+</html>
